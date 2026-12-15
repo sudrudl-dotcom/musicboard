@@ -325,7 +325,7 @@
   <button class="mv-tap" id="mv-tap">▶ 인터뷰 보기</button>
   <div class="mv-top"><div class="mv-name" id="mv-name"></div><div class="mv-title" id="mv-title"></div></div>
   <div class="mv-month" id="mv-month"></div>
-  <div class="mv-bottom"><button id="mv-pause">⏸ 멈춤</button><button id="mv-close">✕ 닫기</button></div>
+  <div class="mv-bottom"><button id="mv-pause">⏸ 멈춤</button><button id="mv-skip" style="display:none">⏭ 노래 듣기</button><button id="mv-close">✕ 닫기</button></div>
   <div class="mv-seek" id="mv-seek"><div class="mv-track"><div class="mv-bar" id="mv-bar"><div class="mv-knob"></div></div></div></div>
 </div>
 
@@ -473,7 +473,7 @@
   /* ---------- 뮤직비디오: 노래가 나오면 아이들 사진이 넘어가요 ---------- */
   var KIDS = ['김지원','서인보','송아윤','신휘인','윤유주','이서준','이수하','이유준','이유진','이태경','이플','정지원','최루아','한지연'];
   /* 아이별 사진의 달(찍은 날짜 순서). 0 = 날짜 모름 */
-  var PHOTO_MONTHS = [[3,3,3,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,12],[3,3,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,8,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,4,4,4,4,4,5,5,5,6,6,6,6,6,6,6,7,7,8,8,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12],[3,3,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,7,8,8,9,9,9,9,9,10,10,11,11,11,12,12],[3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,4,4,4,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,12],[3,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,7,7,7,7,8,9,9,9,9,9,9,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,12],[3,4,4,4,4,4,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12,0],[3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,7,7,7,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,12],[3,3,3,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,7,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,10,10,10,10,11,11,11,11,11,11,11,12],[3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,10,10,10,10,11,11,11,11,11,11,11,11,11,12],[3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,8,8,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,12],[3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,12]];
+  var PHOTO_MONTHS = [[3,3,3,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,12],[3,3,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,8,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,4,4,4,4,4,5,5,5,6,6,6,6,6,6,6,7,7,8,8,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12],[3,3,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,7,8,8,9,9,9,9,9,10,10,11,11,11,12,12],[3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,4,4,4,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,12],[3,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,7,7,7,7,8,9,9,9,9,9,9,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,12],[3,4,4,4,4,4,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12,0],[3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,7,7,7,8,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,12],[3,3,3,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,7,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,10,10,10,10,11,11,11,11,11,11,11,12],[3,3,3,3,4,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,10,10,10,10,11,11,11,11,11,11,11,11,11,12],[3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,8,8,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,12],[3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,12]];
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function pad3(n){ return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
   function photo(k, j){ return 'photos/s' + pad(k + 1) + '/' + pad3(j + 1) + '.jpg'; }
@@ -506,24 +506,41 @@
     mvOut.muted = true;
     var p = mvOut.play(); if (p && p.then) p.then(function(){ if (!outroMode){ mvOut.pause(); mvOut.currentTime = 0; } }).catch(function(){});
   }
+  var mvSkip = document.getElementById('mv-skip');
   function playOutro(){
     mvTap.classList.remove('on');
     mvOut.muted = false; mvOut.classList.add('on'); mvCap.classList.add('on');
     var p = mvOut.play(); if (p && p.catch) p.catch(function(){ mvTap.classList.add('on'); });
   }
-  function startOutro(k){
-    outroMode = true; clearTimeout(timer);
-    mvVid.pause(); mvVid.classList.remove('on'); mvA.classList.remove('on'); mvB.classList.remove('on');
-    setLabel(''); mvBar.style.width = '100%';
-    mvOut.pause(); try { mvOut.currentTime = 0; } catch(e){}
-    mvCard.classList.add('on');
-    outroTimer = setTimeout(function(){ mvCard.classList.remove('on'); playOutro(); }, 2800);
+  /* 노래 시작 전에: 제목 화면 → 그 아이의 '열 살 어버이날 인터뷰' → 노래와 슬라이드 */
+  function startIntro(k){
+    outroMode = true; clearTimeout(timer); clearTimeout(outroTimer);
+    audio.pause(); try { audio.currentTime = 0; } catch(e){}
+    mvVid.pause(); mvVid.classList.remove('on'); mvA.classList.remove('on'); mvB.classList.remove('on'); mvBg.removeAttribute('src');
+    setLabel(''); mvBar.style.width = '0%'; mvSkip.style.display = '';
+    if (mvOut.src.indexOf(INTERVIEWS[k]) < 0) mvOut.src = INTERVIEWS[k];
+    mvOut.muted = false; mvCard.classList.add('on');
+    /* 누른 순간에 한 번 재생해 둬야 휴대폰이 나중에 소리 재생을 허락해요 */
+    var p = mvOut.play(); if (p && p.then) p.then(function(){ if (mvCard.classList.contains('on')) mvOut.pause(); }).catch(function(){});
+    outroTimer = setTimeout(function(){
+      mvCard.classList.remove('on');
+      try { mvOut.currentTime = 0; } catch(e){}
+      playOutro();
+    }, 2600);
   }
   function stopOutro(){
     outroMode = false; clearTimeout(outroTimer);
-    mvCard.classList.remove('on'); mvCap.classList.remove('on'); mvTap.classList.remove('on');
+    mvCard.classList.remove('on'); mvCap.classList.remove('on'); mvTap.classList.remove('on'); mvSkip.style.display = 'none';
     mvOut.pause(); mvOut.classList.remove('on');
   }
+  function endIntro(){
+    if (!outroMode) return;
+    stopOutro();
+    si = 0; showSlide();
+    try { audio.currentTime = 0; } catch(e){}
+    audio.play().catch(function(){});
+  }
+  mvSkip.addEventListener('click', endIntro);
   mvTap.addEventListener('click', playOutro);
   mvOut.addEventListener('timeupdate', function(){ if (outroMode && mvOut.duration && !seeking) mvBar.style.width = (mvOut.currentTime / mvOut.duration * 100) + '%'; });
   /* ---- 진행 막대를 눌러/끌어서 원하는 곳으로 넘기기 ---- */
@@ -544,7 +561,7 @@
   function endSeek(e){ if (!seeking) return; seeking = false; mvSeek.classList.remove('drag'); seekTo(seekFrac(e)); }
   mvSeek.addEventListener('pointerup', endSeek);
   mvSeek.addEventListener('pointercancel', function(){ seeking = false; mvSeek.classList.remove('drag'); });
-  mvOut.addEventListener('ended', function(){ if (outroMode){ closeMV(); } });
+  mvOut.addEventListener('ended', function(){ if (outroMode) endIntro(); });
   mvOut.addEventListener('playing', function(){ if (outroMode && !mvOut.muted) setPlayingUI(true); });
   mvOut.addEventListener('pause', function(){ if (outroMode) setPlayingUI(false); });
   function outroToggle(){ if (mvCard.classList.contains('on')) return; if (mvOut.paused) playOutro(); else mvOut.pause(); }
@@ -592,7 +609,7 @@
   function tick(){ si++; showSlide(); startSlides(); }
   function startSlides(){
     clearTimeout(timer);
-    if (vidMode || audio.paused || !slides.length) return;
+    if (vidMode || outroMode || audio.paused || !slides.length) return;
     if (slides[si % slides.length].clip) return;          // 동영상은 끝나면 알아서 넘어가요
     timer = setTimeout(tick, slideMs);
   }
@@ -627,14 +644,16 @@
       return;
     }
     vidMode = false;
-    primeOutro(KIDS.indexOf(track.name));
+    var kk = KIDS.indexOf(track.name);
     slides = slidesFor(track); si = 0;
     slideMs = audio.duration ? fitMs() : 1500;
+    if (INTERVIEWS[kk] && (audio.currentTime || 0) < 1){ startIntro(kk); return; }
     showSlide(); startSlides();
   }
   function closeMV(){
     mv.classList.remove('show'); mv.setAttribute('aria-hidden', 'true'); clearTimeout(timer);
-    var wasOutro = outroMode; stopOutro(); if (wasOutro) setPlayingUI(false);
+    var wasOutro = outroMode; stopOutro();
+    if (wasOutro){ try { audio.currentTime = 0; } catch(e){} audio.play().catch(function(){}); }
     var wasFilm = vidMode, t = mvVid.currentTime, wasPlaying = !mvVid.paused;
     mvVid.pause(); mvVid.classList.remove('on'); mvVid.onended = null;
     vidMode = false;
@@ -656,10 +675,11 @@
   mvPause.addEventListener('click', function(){ if (outroMode){ outroToggle(); return; } if (vidMode){ if (mvVid.paused) mvVid.play().catch(function(){}); else mvVid.pause(); return; } if (audio.paused) audio.play().catch(function(){}); else audio.pause(); });
   document.getElementById('mini-mv').addEventListener('click', function(){ if (currentTrack) openMV(currentTrack); });
   audio.addEventListener('loadedmetadata', function(){
-    if (mv.classList.contains('show') && mv._track && !vidMode){ slideMs = fitMs(); startSlides(); }
+    if (mv.classList.contains('show') && mv._track && !vidMode){ slideMs = fitMs(); if (!outroMode) startSlides(); }
   });
   audio.addEventListener('play', function(){
     if (vidMode && mv.classList.contains('show')){ audio.pause(); mvVid.play().catch(function(){}); return; }   // 영상이 대신 재생
+    if (outroMode && mv.classList.contains('show')){ audio.pause(); return; }   // 인터뷰가 먼저
     mvPause.textContent = '⏸ 멈춤';
     if (!mv.classList.contains('show')) return;
     if ((slides.length && slides[si % slides.length].clip)) mvVid.play().catch(function(){});
@@ -674,8 +694,6 @@
       return;
     }
     clearTimeout(timer);
-    var k = mv._track ? KIDS.indexOf(mv._track.name) : -1;
-    if (mv.classList.contains('show') && k >= 0 && INTERVIEWS[k]) startOutro(k);
   });
 
   var currentTrack = null;
