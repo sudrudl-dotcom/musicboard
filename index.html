@@ -480,6 +480,7 @@
       back.classList.remove('on'); void back.offsetWidth; back.classList.add('on');
       front.classList.remove('on'); front = back; mvBg.src = sl.src;
     };
+    mvBar.style.width = (Math.min(si + 1, slides.length) / slides.length * 100) + '%';   // 사진 진행도
     back.src = sl.src; mvMonth.textContent = sl.label; mvMonth.style.display = sl.label ? '' : 'none';
     var nx = new Image(); nx.src = slides[(si + 1) % slides.length].src;   // 다음 사진 미리 받기
   }
@@ -488,14 +489,14 @@
     clearInterval(timer);
     if (!audio.paused) timer = setInterval(tick, slideMs);
   }
-  /* 노래 길이에 사진이 딱 맞게 (한 장 1.6~6초) */
-  function fitMs(){ return Math.max(1600, Math.min(6000, audio.duration * 1000 / slides.length)); }
+  /* 한 장 1.5초(사진이 적으면 최대 3초). 노래가 먼저 끝나면 사진이 다 나올 때까지 노래를 다시 틀어요 */
+  function fitMs(){ return Math.max(1500, Math.min(3000, audio.duration * 1000 / slides.length)); }
   function openMV(track){
     slides = slidesFor(track); si = 0;
     var solo1 = KIDS.indexOf(track.name) >= 0;
     mvName.textContent = solo1 ? track.name : '행운의 반';
     mvTitle.textContent = track.title;
-    slideMs = solo1 ? 2500 : 2300;
+    slideMs = 1500;
     if (audio.duration) slideMs = fitMs();
     mv.classList.add('show'); mv.setAttribute('aria-hidden', 'false');
     showSlide(); startSlides();
@@ -512,8 +513,15 @@
   });
   audio.addEventListener('play', function(){ mvPause.textContent = '⏸ 멈춤'; if (mv.classList.contains('show')) startSlides(); });
   audio.addEventListener('pause', function(){ mvPause.textContent = '▶ 계속'; clearInterval(timer); });
-  audio.addEventListener('ended', function(){ clearInterval(timer); });
-  audio.addEventListener('timeupdate', function(){ if (audio.duration) mvBar.style.width = (audio.currentTime / audio.duration * 100) + '%'; });
+  audio.addEventListener('ended', function(){
+    if (mv.classList.contains('show') && si < slides.length - 1){
+      audio.currentTime = 0; audio.play().catch(function(){});
+      if (currentCard) currentCard.classList.add('is-playing');
+      return;
+    }
+    clearInterval(timer);
+  });
+
   var currentTrack = null;
 
   raw.class.forEach(function(t, i){ classRow.appendChild(makeClassCard(t, i)); });
