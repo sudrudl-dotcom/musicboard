@@ -372,6 +372,7 @@
   }
 
   function toggle(card, track, meta){
+    if (vidMode && currentCard === card && mv.classList.contains('show')){ if (mvVid.paused) mvVid.play().catch(function(){}); else mvVid.pause(); return; }
     if (currentCard === card && !audio.paused){
       audio.pause();
       return;
@@ -414,10 +415,12 @@
 
   miniToggle.addEventListener('click', function(){
     if (!currentCard) return;
+    if (vidMode){ if (mvVid.paused) mvVid.play().catch(function(){}); else mvVid.pause(); return; }
     if (audio.paused) audio.play().catch(function(){});
     else audio.pause();
   });
   miniClose.addEventListener('click', function(){
+    if (vidMode){ mvVid.pause(); closeMV(); }
     audio.pause();
     audio.currentTime = 0;
     if (currentCard) currentCard.classList.remove('is-playing');
@@ -467,7 +470,7 @@
     5:  [{ after: 7,  src: 'clips/s06_1524.mp4', dur: 21.2, m: 5 }],   // 이서준
     12: [{ after: 13, src: 'clips/s13_1701.mp4', dur: 3.6,  m: 5 }]    // 최루아
   };
-  var slides = [], si = 0, timer = null, front = mvA, slideMs = 1500, vidMode = false;
+  var slides = [], si = 0, timer = null, front = mvA, slideMs = 1500, vidMode = false, vidEnded = false;
   function slidesFor(track){
     var out = [], k = KIDS.indexOf(track.name);
     if (k >= 0){
@@ -535,37 +538,55 @@
       /* 영상이 노래를 대신해요: 노래는 소리 끄고, 영상 소리로 */
       vidMode = true; slides = []; setLabel(''); mvBar.style.width = '0%';
       mvA.classList.remove('on'); mvB.classList.remove('on'); mvBg.removeAttribute('src');
-      audio.muted = true;
-      mvVid.onended = function(){ closeMV(); audio.pause(); };
-      mvVid.muted = false; mvVid.src = film; mvVid.classList.add('on');
-      mvVid.currentTime = 0; mvVid.play().catch(function(){});
+      /* 휴대폰은 소리 나는 재생을 하나만 허락해서, 노래는 완전히 멈추고 영상만 틀어요 */
+      var start = audio.currentTime || 0;
+      audio.pause();
+      mvVid.onended = function(){ vidEnded = true; closeMV(); };
+      mvVid.muted = false; mvVid.classList.add('on');
+      if (mvVid.src.indexOf(film) < 0) mvVid.src = film;
+      if (start > 1){ var seek = function(){ mvVid.removeEventListener('loadedmetadata', seek); try { mvVid.currentTime = start; } catch(e){} };
+        if (mvVid.readyState >= 1) seek(); else mvVid.addEventListener('loadedmetadata', seek); }
+      mvVid.play().catch(function(){});
       return;
     }
-    vidMode = false; audio.muted = false;
+    vidMode = false;
     slides = slidesFor(track); si = 0;
     slideMs = audio.duration ? fitMs() : 1500;
     showSlide(); startSlides();
   }
   function closeMV(){
     mv.classList.remove('show'); mv.setAttribute('aria-hidden', 'true'); clearTimeout(timer);
-    if (vidMode && mvVid.duration && audio.duration){ audio.currentTime = Math.min(mvVid.currentTime, audio.duration - 0.2); }
+    var wasFilm = vidMode, t = mvVid.currentTime, wasPlaying = !mvVid.paused;
     mvVid.pause(); mvVid.classList.remove('on'); mvVid.onended = null;
-    vidMode = false; audio.muted = false;
+    vidMode = false;
+    if (wasFilm){
+      if (vidEnded){ audio.currentTime = 0; setPlayingUI(false); }
+      else if (audio.duration){ audio.currentTime = Math.min(t, audio.duration - 0.2); if (wasPlaying) audio.play().catch(function(){}); }
+      vidEnded = false;
+    }
   }
+  function setPlayingUI(on){
+    miniToggle.classList.toggle('playing', on);
+    if (currentCard) currentCard.classList.toggle('is-playing', on);
+    mvPause.textContent = on ? '⏸ 멈춤' : '▶ 계속';
+  }
+  mvVid.addEventListener('playing', function(){ if (vidMode) setPlayingUI(true); });
+  mvVid.addEventListener('pause', function(){ if (vidMode) setPlayingUI(false); });
   mvVid.addEventListener('timeupdate', function(){ if (vidMode && mvVid.duration) mvBar.style.width = (mvVid.currentTime / mvVid.duration * 100) + '%'; });
   document.getElementById('mv-close').addEventListener('click', closeMV);
-  mvPause.addEventListener('click', function(){ if (audio.paused) audio.play().catch(function(){}); else audio.pause(); });
+  mvPause.addEventListener('click', function(){ if (vidMode){ if (mvVid.paused) mvVid.play().catch(function(){}); else mvVid.pause(); return; } if (audio.paused) audio.play().catch(function(){}); else audio.pause(); });
   document.getElementById('mini-mv').addEventListener('click', function(){ if (currentTrack) openMV(currentTrack); });
   audio.addEventListener('loadedmetadata', function(){
     if (mv.classList.contains('show') && mv._track && !vidMode){ slideMs = fitMs(); startSlides(); }
   });
   audio.addEventListener('play', function(){
+    if (vidMode && mv.classList.contains('show')){ audio.pause(); mvVid.play().catch(function(){}); return; }   // 영상이 대신 재생
     mvPause.textContent = '⏸ 멈춤';
     if (!mv.classList.contains('show')) return;
-    if (vidMode || (slides.length && slides[si % slides.length].clip)) mvVid.play().catch(function(){});
+    if ((slides.length && slides[si % slides.length].clip)) mvVid.play().catch(function(){});
     startSlides();
   });
-  audio.addEventListener('pause', function(){ mvPause.textContent = '▶ 계속'; clearTimeout(timer); if (mv.classList.contains('show') && !audio.ended) mvVid.pause(); });
+  audio.addEventListener('pause', function(){ if (vidMode) return; mvPause.textContent = '▶ 계속'; clearTimeout(timer); if (mv.classList.contains('show') && !audio.ended) mvVid.pause(); });
   audio.addEventListener('ended', function(){
     if (vidMode && mv.classList.contains('show')) return;   // 영상이 조금 더 길면 영상은 끝까지
     if (mv.classList.contains('show') && slides.length - 1 - si > 2){
