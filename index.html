@@ -607,7 +607,8 @@
     back.src = sl.src;
     var nx = slides[(si + 1) % slides.length]; if (nx && nx.src){ var im = new Image(); im.src = nx.src; }   // 다음 사진 미리 받기
   }
-  function tick(){ si++; showSlide(); startSlides(); }
+  /* 마지막 장(12월 사진)에 오면 더 넘기지 않고 그대로 멈춰요 */
+  function tick(){ if (si >= slides.length - 1){ clearTimeout(timer); return; } si++; showSlide(); startSlides(); }
   function startSlides(){
     clearTimeout(timer);
     if (vidMode || outroMode || audio.paused || !slides.length) return;
@@ -681,6 +682,7 @@
   audio.addEventListener('play', function(){
     if (vidMode && mv.classList.contains('show')){ audio.pause(); mvVid.play().catch(function(){}); return; }   // 영상이 대신 재생
     if (outroMode && mv.classList.contains('show')){ audio.pause(); return; }   // 인터뷰가 먼저
+    if (mv.classList.contains('show') && !vidMode && slides.length && si >= slides.length - 1 && audio.currentTime < 1){ si = 0; showSlide(); }   // 끝난 뒤 다시 틀면 처음부터
     mvPause.textContent = '⏸ 멈춤';
     if (!mv.classList.contains('show')) return;
     if ((slides.length && slides[si % slides.length].clip)) mvVid.play().catch(function(){});
@@ -695,6 +697,10 @@
       return;
     }
     clearTimeout(timer);
+    /* 노래가 먼저 끝나면 마지막 사진으로 바로 가서 멈추기 */
+    if (mv.classList.contains('show') && !vidMode && !outroMode && slides.length && si < slides.length - 1){
+      si = slides.length - 1; mvVid.pause(); mvVid.classList.remove('on'); showSlide();
+    }
   });
 
   var currentTrack = null;
