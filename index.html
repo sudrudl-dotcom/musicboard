@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>삐약이 뮤직보드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -447,17 +449,28 @@
 
   /* ---------- 뮤직비디오: 노래가 나오면 아이들 사진이 넘어가요 ---------- */
   var KIDS = ['김지원','서인보','송아윤','신휘인','윤유주','이서준','이수하','이유준','이유진','이태경','이플','정지원','최루아','한지연'];
-  var MONTHS = [3,4,5,6,7,8,9,10,11,12];
+  /* 아이별 사진의 달(찍은 날짜 순서). 0 = 날짜 모름 */
+  var PHOTO_MONTHS = [[3,3,3,3,3,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,8,8,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12],[3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,8,8,8,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12,12],[3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,11,11,12,12,12,12],[3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12],[3,3,3,3,3,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,12,12],[3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,8,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12,0],[3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,11,11,11,11,11,12],[3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,12,12,0],[3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12],[3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,12,12],[3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12]];
   function pad(n){ return (n < 10 ? '0' : '') + n; }
-  function photo(k, m){ return 'photos/s' + pad(k + 1) + '/' + pad(m) + '.jpg'; }
+  function pad3(n){ return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
+  function photo(k, j){ return 'photos/s' + pad(k + 1) + '/' + pad3(j + 1) + '.jpg'; }
   var mv = document.getElementById('mv'), mvA = document.getElementById('mv-a'), mvB = document.getElementById('mv-b'), mvBg = document.getElementById('mv-bg');
   var mvName = document.getElementById('mv-name'), mvTitle = document.getElementById('mv-title'), mvMonth = document.getElementById('mv-month');
   var mvPause = document.getElementById('mv-pause'), mvBar = document.getElementById('mv-bar');
   var slides = [], si = 0, timer = null, front = mvA, slideMs = 4000;
   function slidesFor(track){
     var out = [], k = KIDS.indexOf(track.name);
-    if (k >= 0){ MONTHS.forEach(function(m){ out.push({ src: photo(k, m), label: m + '월' }); }); }
-    else { MONTHS.forEach(function(m){ KIDS.forEach(function(n, i){ out.push({ src: photo(i, m), label: m + '월 · ' + n }); }); }); }
+    if (k >= 0){
+      PHOTO_MONTHS[k].forEach(function(m, j){ out.push({ src: photo(k, j), label: m ? m + '월' : '', m: m }); });
+    } else {
+      /* 반 노래: 아이마다 골고루 6장씩 뽑아 달 순서로 섞기 */
+      KIDS.forEach(function(n, i){
+        var ms = PHOTO_MONTHS[i], idx = ms.map(function(_, j){ return j; });
+        for (var x = idx.length - 1; x > 0; x--){ var y = Math.floor(Math.random() * (x + 1)), t = idx[x]; idx[x] = idx[y]; idx[y] = t; }
+        idx.slice(0, 6).forEach(function(j){ out.push({ src: photo(i, j), label: (ms[j] ? ms[j] + '월 · ' : '') + n, m: ms[j] || 13 }); });
+      });
+      out.sort(function(p, q){ return p.m - q.m; });
+    }
     return out;
   }
   function showSlide(){
@@ -467,7 +480,7 @@
       back.classList.remove('on'); void back.offsetWidth; back.classList.add('on');
       front.classList.remove('on'); front = back; mvBg.src = sl.src;
     };
-    back.src = sl.src; mvMonth.textContent = sl.label;
+    back.src = sl.src; mvMonth.textContent = sl.label; mvMonth.style.display = sl.label ? '' : 'none';
     var nx = new Image(); nx.src = slides[(si + 1) % slides.length].src;   // 다음 사진 미리 받기
   }
   function tick(){ si++; showSlide(); }
@@ -475,13 +488,15 @@
     clearInterval(timer);
     if (!audio.paused) timer = setInterval(tick, slideMs);
   }
+  /* 노래 길이에 사진이 딱 맞게 (한 장 1.6~6초) */
+  function fitMs(){ return Math.max(1600, Math.min(6000, audio.duration * 1000 / slides.length)); }
   function openMV(track){
     slides = slidesFor(track); si = 0;
     var solo1 = KIDS.indexOf(track.name) >= 0;
     mvName.textContent = solo1 ? track.name : '행운의 반';
     mvTitle.textContent = track.title;
-    slideMs = solo1 ? 5000 : 2300;
-    if (solo1 && audio.duration) slideMs = Math.max(3000, Math.min(9000, audio.duration * 1000 / slides.length));
+    slideMs = solo1 ? 2500 : 2300;
+    if (audio.duration) slideMs = fitMs();
     mv.classList.add('show'); mv.setAttribute('aria-hidden', 'false');
     showSlide(); startSlides();
     mv._track = track;
@@ -491,8 +506,8 @@
   mvPause.addEventListener('click', function(){ if (audio.paused) audio.play().catch(function(){}); else audio.pause(); });
   document.getElementById('mini-mv').addEventListener('click', function(){ if (currentTrack) openMV(currentTrack); });
   audio.addEventListener('loadedmetadata', function(){
-    if (mv.classList.contains('show') && mv._track && KIDS.indexOf(mv._track.name) >= 0){
-      slideMs = Math.max(3000, Math.min(9000, audio.duration * 1000 / slides.length)); startSlides();
+    if (mv.classList.contains('show') && mv._track){
+      slideMs = fitMs(); startSlides();
     }
   });
   audio.addEventListener('play', function(){ mvPause.textContent = '⏸ 멈춤'; if (mv.classList.contains('show')) startSlides(); });
